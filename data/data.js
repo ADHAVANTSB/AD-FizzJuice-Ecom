@@ -1,11 +1,11 @@
 import { assetPath } from "@/lib/assetPath";
 
 export const flavorTextures = {
-  lemonLime: assetPath("/labels/lemon-lime.png"),
-  grape: assetPath("/labels/grape.png"),
-  blackCherry: assetPath("/labels/cherry.png"),
-  strawberryLemonade: assetPath("/labels/strawberry.png"),
-  watermelon: assetPath("/labels/watermelon.png"),
+  lemonLime: assetPath("/labels/lemon-lime.webp"),
+  grape: assetPath("/labels/grape.webp"),
+  blackCherry: assetPath("/labels/cherry.webp"),
+  strawberryLemonade: assetPath("/labels/strawberry.webp"),
+  watermelon: assetPath("/labels/watermelon.webp"),
 };
 
 export const flavors = [

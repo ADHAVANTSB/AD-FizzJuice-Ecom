@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-import { assetPath } from "@/lib/assetPath";
 import Bounded from "../Bounded";
 import Button from "../Button";
 import TextSplitter from "../TextSplitter";
@@ -11,6 +9,7 @@ import { Bubbles } from "../Bubbles";
 import { useStore } from "@/hooks/useStore";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import HeroScene from "./HeroScene";
+import MobileHeroScene from "./MobileHeroScene";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -117,7 +116,7 @@ const Hero = () => {
               3-5g sugar. 9g fiber.5 delicious flavors.
             </div>
             <Button
-              buttonLink="/"
+              buttonLink="#flavors"
               buttonText="SHOP NOW"
               className="hero-button mt-12"
             />
@@ -125,13 +124,12 @@ const Hero = () => {
         </div>
 
         <div className="text-side relative z-[80] grid h-screen items-center gap-4 md:grid-cols-2">
-          <Image
-            src={assetPath("/images/all-cans-bunched.png")}
-            alt="Picture of the author"
-            width={500}
-            height={500}
-            className="w-full md:hidden"
-          />
+          {!isDesktop && (
+            <View className="mobile-hero-scene aspect-square w-full">
+              <MobileHeroScene />
+              <Bubbles count={80} speed={2} opacity={0.3} />
+            </View>
+          )}
           <div>
             <h2 className="text-side-heading text-balance text-6xl font-bold uppercase text-sky-950 lg:text-8xl">
               <TextSplitter text="Try all five flavors" />

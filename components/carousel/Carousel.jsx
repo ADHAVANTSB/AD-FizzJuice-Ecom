@@ -54,7 +54,10 @@ const Carousel = () => {
   };
 
   return (
-    <section className="carousel relative grid h-screen grid-rows-[auto, 4fr, auto] justify-center overflow-hidden bg-white py-12 text-white">
+    <section
+      id="flavors"
+      className="carousel relative grid h-screen grid-rows-[auto, 4fr, auto] justify-center overflow-hidden bg-white py-12 text-white"
+    >
       <div className="background pointer-events-none absolute inset-0 bg-[#710523] opacity-50"></div>
       <WavyCircles className="absolute left-1/2 top-1/2 h-[120vmin] -translate-x-1/2 -translate-y-1/2 text-[#710523]" />
       <h2 className="relative text-center text-5xl font-bold">
@@ -64,9 +67,9 @@ const Carousel = () => {
       <div className="grid grid-cols-[auto,auto,auto] items-center">
         {/* Left */}
         <ArrowButton
-          onClick={() => changeFlavor(currentFlavorIndex + 1)}
+          onClick={() => changeFlavor(currentFlavorIndex - 1)}
           direction="left"
-          label="Next Flavor"
+          label="Previous Flavor"
         />
         {/* Can */}
         <View className="aspect-square h-[70vmin] min-h-40">
@@ -88,16 +91,16 @@ const Carousel = () => {
         </View>
         {/* Right */}
         <ArrowButton
-          onClick={() => changeFlavor(currentFlavorIndex - 1)}
+          onClick={() => changeFlavor(currentFlavorIndex + 1)}
           direction="right"
-          label="Previous Flavor"
+          label="Next Flavor"
         />
       </div>
 
       <div className="text-area relative mx-auto text-center">
         <div
           className="text-wrapper text-4xl font-medium"
-          // style="translate: none; rotate: none; scale: none; opacity: 1; transform: translate(0px, 0px);"
+          aria-live="polite"
         >
           <p>{flavors[currentFlavorIndex].name}</p>
         </div>

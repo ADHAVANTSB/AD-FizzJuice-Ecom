@@ -5,11 +5,17 @@ import ViewCanvas from "@/components/ViewCanvas";
 import Footer from "@/components/Footer";
 
 const alpino = localFont({
-  src: "../public/fonts/Alpino-Variable.woff2",
+  src: "./fonts/Alpino-Variable.woff2",
   display: "swap",
   weight: "100 900",
   variable: "--font-alpino",
 });
+
+export const metadata = {
+  title: "Fizzi — Live Gutsy",
+  description:
+    "Fizzi is a 3D soda landing page with five flavors, scroll-driven scenes, and a playful interactive experience.",
+};
 
 export default function RootLayout({ children }) {
   return (

@@ -142,7 +142,10 @@ const SkyDriveScene = ({ sentence, flavor }) => {
       </group>
 
       {/* Clouds */}
-      <Clouds ref={cloudsRef}>
+      <Clouds
+        ref={cloudsRef}
+        texture={assetPath("/textures/cloud.png")}
+      >
         <Cloud ref={cloud1Ref} bounds={[10, 10, 2]} />
         <Cloud ref={cloud2Ref} bounds={[10, 10, 2]} />
       </Clouds>

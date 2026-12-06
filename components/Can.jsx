@@ -3,6 +3,7 @@ import { assetPath } from "@/lib/assetPath";
 import { useGLTF, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
+useGLTF.setDecoderPath(assetPath("/draco/"));
 useGLTF.preload(assetPath("/models/Soda-can.gltf"));
 
 const metalMaterial = new THREE.MeshStandardMaterial({

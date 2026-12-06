@@ -1,69 +1,82 @@
-# Fizzi - 3D E-commerce Landing Page
+# Fizzi — 3D Soda Landing Page
 
-Fizzi is a modern 3D e-commerce landing page built with Three.js, React Three Fiber, and GSAP, combined with Next.js for seamless performance and interactive user experiences. This project showcases cutting-edge web technologies and a fully responsive design.
+A responsive 3D landing page for Fizzi soda, built with Next.js, React Three Fiber, GSAP, and Tailwind CSS. This repository is the GitHub Pages deployment maintained by [Adhavan T S B](https://github.com/ADHAVANTSB).
 
-![Website Preview](https://fizzi-3d-ecommerce-landing.vercel.app/Screenshot.png)
+**Live site:** https://adhavantsb.github.io/AD-FizzJuice-Ecom/
 
----
+| Desktop | Mobile |
+| --- | --- |
+| ![Fizzi desktop preview](docs/preview-desktop.png) | ![Fizzi mobile preview](docs/preview-mobile.png) |
 
-## Demo
+## What is included
 
-Check out the live demo: [Fizzi Live Demo](https://fizzi-3d-ecommerce-landing.vercel.app/)
+- A five-can 3D hero with floating cans and bubbles.
+- A scroll-driven sky scene with a rotating can and animated typography.
+- A flavor carousel with five flavors, animated color transitions, and accessible controls.
+- Three alternating feature sections with a pinned 3D can.
+- A large closing wordmark and a circular footer badge.
+- Responsive layouts for desktop, tablet, and mobile, including a compact 3D hero on small screens.
+- A fully static export with a configurable GitHub Pages base path.
 
----
+## Tech stack
 
-## Features
+- Next.js 14 (App Router, static export)
+- React 18
+- Three.js, React Three Fiber, and Drei
+- GSAP and ScrollTrigger
+- Lenis smooth scrolling
+- Zustand
+- Tailwind CSS
 
-- Interactive 3D visuals with **Three.js** and **React Three Fiber**.
-- Smooth animations powered by **GSAP**.
-- Fully responsive and optimized for all devices.
-- Styled with **TailwindCSS**.
-- Easy state management using **Zustand**.
-- Performance monitoring with **r3f-perf**.
+## Run locally
 
----
+```bash
+npm install
+npm run dev
+```
 
-## Getting Started
+Open [http://localhost:3000](http://localhost:3000).
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## Production build
 
-1. **Clone the Repository**:
+```bash
+npm run build
+```
 
-   ```bash
-   git clone https://github.com/sheyda0/fizzi-3d-ecommerce-landing
-   cd fizzi-3d-ecommerce-landing
+The static site is written to `out/`. For a local production preview without a base path:
 
-   ```
+```bash
+npx serve out
+```
 
-2. **Install Dependencies**:
+To reproduce the GitHub Pages build locally on PowerShell:
 
-   ```bash
-   npm install
+```powershell
+$env:NEXT_PUBLIC_BASE_PATH="/AD-FizzJuice-Ecom"
+npm run build
+```
 
-   ```
+On macOS or Linux:
 
-3. **Run the Development Server**:
+```bash
+NEXT_PUBLIC_BASE_PATH=/AD-FizzJuice-Ecom npm run build
+```
 
-   ```bash
-   npm run dev
+## Deployment
 
-   ```
+Pushing to `main` triggers `.github/workflows/deploy.yml`. The workflow installs dependencies, builds the static export with the repository base path, and publishes `out/` through GitHub Pages. The repository's Pages source is configured to use GitHub Actions.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site is entirely static. It does not require a server, database, private API keys, or payment processing.
 
----
+## Performance notes
 
-## Learn More
-
-To learn more about the technologies used in this project, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - Learn about Next.js features and API.
-- [React Three Fiber Documentation](https://docs.pmnd.rs/react-three-fiber/getting-started) - Learn how to create 3D experiences with React.
-- [Three.js Documentation](https://threejs.org/docs/index.html) - Learn about 3D rendering and modeling.
-- [GSAP Documentation](https://greensock.com/docs/) - Learn about creating animations with GSAP.
-
----
+- Flavor labels are served as WebP images.
+- The Draco decoder is self-hosted, so the 3D model does not depend on a third-party CDN.
+- Mobile uses a compact 3D hero instead of a large static image.
+- All 3D scenes share one WebGL canvas through Drei views.
 
 ## Credits
 
-Original design and implementation by [Sheyda Hafezifar](https://github.com/sheyda0). This repository is a replica of [sheyda0/fizzi-3d-ecommerce-landing](https://github.com/sheyda0/fizzi-3d-ecommerce-landing).
+Original design and implementation by [Sheyda Hafezifar](https://github.com/sheyda0), published at [sheyda0/fizzi-3d-ecommerce-landing](https://github.com/sheyda0/fizzi-3d-ecommerce-landing). This repository is a GitHub Pages adaptation maintained by [Adhavan T S B](https://github.com/ADHAVANTSB).
+
+The original project does not include a license file. The original code, artwork, 3D model, labels, fonts, and HDR environments remain the property of their respective authors. Obtain permission from the original author before commercial reuse.

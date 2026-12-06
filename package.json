@@ -1,11 +1,10 @@
 {
-  "name": "my-fizzy",
+  "name": "fizzi-3d-landing",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
@@ -29,7 +28,6 @@
     "postcss": "^8",
     "prettier": "^3.4.2",
     "prettier-plugin-tailwindcss": "^0.6.9",
-    "r3f-perf": "^7.2.3",
     "tailwindcss": "^3.4.1"
   }
 }
