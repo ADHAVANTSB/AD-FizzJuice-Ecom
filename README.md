@@ -61,3 +61,9 @@ To learn more about the technologies used in this project, take a look at the fo
 - [React Three Fiber Documentation](https://docs.pmnd.rs/react-three-fiber/getting-started) - Learn how to create 3D experiences with React.
 - [Three.js Documentation](https://threejs.org/docs/index.html) - Learn about 3D rendering and modeling.
 - [GSAP Documentation](https://greensock.com/docs/) - Learn about creating animations with GSAP.
+
+---
+
+## Credits
+
+Original design and implementation by [Sheyda Hafezifar](https://github.com/sheyda0). This repository is a replica of [sheyda0/fizzi-3d-ecommerce-landing](https://github.com/sheyda0/fizzi-3d-ecommerce-landing).

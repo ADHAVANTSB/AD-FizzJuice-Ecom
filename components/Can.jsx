@@ -1,8 +1,9 @@
 import { flavorTextures } from "@/data/data";
+import { assetPath } from "@/lib/assetPath";
 import { useGLTF, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 
-useGLTF.preload("/models/Soda-can.gltf");
+useGLTF.preload(assetPath("/models/Soda-can.gltf"));
 
 const metalMaterial = new THREE.MeshStandardMaterial({
   roughness: 0.3,
@@ -11,7 +12,7 @@ const metalMaterial = new THREE.MeshStandardMaterial({
 });
 
 export function Can({ flavor = "blackCherry", scale = 2, ...props }) {
-  const { nodes } = useGLTF("/models/Soda-can.gltf");
+  const { nodes } = useGLTF(assetPath("/models/Soda-can.gltf"));
   const labels = useTexture(flavorTextures);
 
   // fixes upside down labels

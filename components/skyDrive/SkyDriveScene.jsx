@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { Cloud, Clouds, Environment, Text } from "@react-three/drei";
+import { assetPath } from "@/lib/assetPath";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -153,7 +154,10 @@ const SkyDriveScene = ({ sentence, flavor }) => {
 
       {/* Lights */}
       <ambientLight intensity={1} color="#9ddefa" />
-      <Environment files="/hdrs/field.hdr" environmentIntensity={1.5} />
+      <Environment
+        files={assetPath("/hdrs/field.hdr")}
+        environmentIntensity={1.5}
+      />
     </group>
   );
 };
@@ -169,7 +173,7 @@ const ThreeText = ({ sentence, color = "white" }) => {
       key={`${wordIndex}-${word}`}
       scale={isDesktop ? 1 : 0.5}
       color={color}
-      font="/fonts/Alpino-Variable.woff"
+      font={assetPath("/fonts/Alpino-Variable.woff")}
       fontWeight={900}
       anchorX="center"
       anchorY="middle"

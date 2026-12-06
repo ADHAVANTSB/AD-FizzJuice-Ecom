@@ -1,4 +1,5 @@
 import { Environment } from "@react-three/drei";
+import { assetPath } from "@/lib/assetPath";
 import FloatingCan from "../FloatingCan";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -57,7 +58,10 @@ const AlternatingTextScene = () => {
   return (
     <group ref={canRef} position-x={1} rotation-y={-0.3}>
       <FloatingCan flavor="strawberryLemonade" />
-      <Environment files="/hdrs/lobby.hdr" environmentIntensity={1.5} />
+      <Environment
+        files={assetPath("/hdrs/lobby.hdr")}
+        environmentIntensity={1.5}
+      />
     </group>
   );
 };

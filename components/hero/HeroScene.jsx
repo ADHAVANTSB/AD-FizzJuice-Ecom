@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Environment } from "@react-three/drei";
+import { assetPath } from "@/lib/assetPath";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -125,7 +126,10 @@ const HeroScene = () => {
         floatSpeed={FLOAT_SPEED}
       />
       <FloatingCan ref={can5Ref} flavor="watermelon" floatSpeed={FLOAT_SPEED} />
-      <Environment files="/hdrs/field.hdr" environmentIntensity={1.5} />
+      <Environment
+        files={assetPath("/hdrs/field.hdr")}
+        environmentIntensity={1.5}
+      />
     </group>
   );
 };

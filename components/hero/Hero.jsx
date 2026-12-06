@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { assetPath } from "@/lib/assetPath";
 import Bounded from "../Bounded";
 import Button from "../Button";
 import TextSplitter from "../TextSplitter";
@@ -125,7 +126,7 @@ const Hero = () => {
 
         <div className="text-side relative z-[80] grid h-screen items-center gap-4 md:grid-cols-2">
           <Image
-            src="/images/all-cans-bunched.png"
+            src={assetPath("/images/all-cans-bunched.png")}
             alt="Picture of the author"
             width={500}
             height={500}

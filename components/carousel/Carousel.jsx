@@ -1,6 +1,7 @@
 "use client";
 
 import { Center, Environment, View } from "@react-three/drei";
+import { assetPath } from "@/lib/assetPath";
 import { useRef, useState } from "react";
 import { flavors } from "@/data/data";
 import gsap from "gsap";
@@ -80,7 +81,7 @@ const Carousel = () => {
           </Center>
           <directionalLight intensity={6} position={[0, 1, 1]} />
           <Environment
-            files="/hdrs/lobby.hdr"
+            files={assetPath("/hdrs/lobby.hdr")}
             environmentIntensity={0.6}
             environmentRotation={[0, 3, 0]}
           />
